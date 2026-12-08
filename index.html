@@ -46,9 +46,14 @@ html{scroll-behavior:smooth}
 </footer><a id="bar" href="#cart" hidden></a>
 <script>
 const $=id=>document.getElementById(id),items=[...document.querySelectorAll('.item')];
+const P={'Formatação ABNT':10,'Currículo simples':10,'Resumo':5,'Slide simples':15,'Revisão ortográfica':5,'Mapa mental':5};
+const val=n=>P[n]?'R$ '+P[n]:'a combinar';
+items.forEach(x=>{const t=document.createElement('strong');t.style.display='block';t.textContent=(x.dataset.n==='Slide simples'?'até 10 slides: ':'')+val(x.dataset.n);x.insertBefore(t,x.querySelector('small'))});
 items.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'No pedido (remover)':'Adicionar';
-const s=items.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>'- '+x.dataset.n);
+const s=items.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>'- '+x.dataset.n+(x.dataset.n==='Slide simples'?' (até 10 slides)':'')+': '+val(x.dataset.n));
+const sel=items.filter(x=>x.getAttribute('aria-pressed')==='true'),sum=sel.reduce((a,x)=>a+(P[x.dataset.n]||0),0),open=sel.some(x=>!P[x.dataset.n]);
+const total=sum?'Total: R$ '+sum+(open?' + itens a combinar':''):'Total: a combinar';
 $('full').hidden=!s.length;$('empty').hidden=!!s.length;$('status').textContent='';$('bar').hidden=!s.length;$('bar').textContent='♥ Ver meu pedido ('+s.length+')';
-$('msg').value='Oi, Caddie Study! Quero fazer um pedido:\n'+s.join('\n')});
+$('msg').value='Oi, Caddie Study! Quero fazer um pedido:\n'+s.join('\n')+'\n'+total});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('status').textContent='Pedido copiado! Agora abra o Direct e cole.'}catch(e){$('msg').select();$('status').textContent='Segure o texto selecionado e toque em Copiar.'}};
 </script></body></html>
