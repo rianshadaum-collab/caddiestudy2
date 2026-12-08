@@ -47,8 +47,8 @@ footer::after{right:7%;top:24px;background-image:url("data:image/svg+xml,%3Csvg%
 <section id="cart"><h2 style="margin-top:0">Seu pedido</h2>
 <p id="empty">Toque em um serviço para adicionar.</p>
 <div id="full" hidden><textarea id="msg" rows="8" readonly aria-label="Mensagem do pedido"></textarea>
-<button type="button" class="go" id="copy">1. Copiar pedido</button>
-<a class="go" href="https://ig.me/m/caddie_study" target="_blank" rel="noopener">2. Abrir o Direct e colar</a>
+<a class="go" id="copy" href="https://ig.me/m/caddie_study" target="_blank" rel="noopener">Copiar pedido e abrir o Direct</a>
+<p>Na conversa, toque no campo de mensagem, escolha <strong>Colar</strong> e envie.</p>
 <p id="status" role="status"></p></div></section>
 </main><section style="max-width:1040px;margin:0 auto;padding:64px 24px;padding-top:0"><div style="display:flex;flex-wrap:wrap;gap:24px;background:#fff;border-radius:32px;padding:32px"><div style="flex:1 1 200px;text-align:center"><strong>100% online</strong><p style="margin:8px 0 0;font-size:14px">Tudo feito à distância</p></div><div style="flex:1 1 200px;text-align:center"><strong>Atendimento pelo Direct</strong><p style="margin:8px 0 0;font-size:14px">Tire suas dúvidas pelo Instagram</p></div><div style="flex:1 1 200px;text-align:center"><strong>Pagamento via Pix</strong><p style="margin:8px 0 0;font-size:14px">50% antes de começar e 50% quando ficar pronto</p></div></div></section><footer style="background:#3d1766;color:#f5ecfd;text-align:center;padding:64px 24px">
 <p style="margin:0 0 24px;font:600 40px/1.3 'Dancing Script',cursive">Estude no seu ritmo, do seu jeito!</p>
@@ -66,5 +66,7 @@ const sel=items.filter(x=>x.getAttribute('aria-pressed')==='true'),sum=sel.reduc
 const total=sum?'Total: R$ '+sum+(open?' + itens a combinar':''):'Total: a combinar';
 $('full').hidden=!s.length;$('empty').hidden=!!s.length;$('status').textContent='';$('bar').hidden=!s.length;$('bar').textContent='♥ Ver meu pedido ('+s.length+')';
 $('msg').value='Oi, Caddie Study! Quero fazer um pedido:\n'+s.join('\n')+'\n'+total});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('status').textContent='Pedido copiado! Agora abra o Direct e cole.'}catch(e){$('msg').select();$('status').textContent='Segure o texto selecionado e toque em Copiar.'}};
+$('copy').onclick=()=>{const m=$('msg'),fail=()=>{$('status').textContent='Não copiou sozinho: segure o texto do pedido, copie e cole no Direct.'},done=()=>{$('status').textContent='Pedido copiado!'};
+m.select();const ok=document.execCommand('copy');
+if(ok)done();else if(navigator.clipboard)navigator.clipboard.writeText(m.value).then(done,fail);else fail()};
 </script></body></html>
